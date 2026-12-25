@@ -1,0 +1,12 @@
+{
+  "name": "xwar-paperclip",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  "postCreateCommand": "bash setup.sh",
+  "forwardPorts": [3100],
+  "portsAttributes": {
+    "3100": { "label": "Paperclip", "visibility": "public", "onAutoForward": "openPreview" }
+  }
+}
