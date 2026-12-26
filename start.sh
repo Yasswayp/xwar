@@ -16,3 +16,6 @@ PORT=$PORT nohup paperclipai run > /tmp/pc.log 2>&1 &
 sleep 6
 echo "Paperclip: https://$HOST"
 echo "Log: /tmp/pc.log"
+
+# xwar-tools MCP service
+if pgrep -f "node server.mjs" >/dev/null 2>&1; then :; else (cd /workspaces/xwar/xwar-tools && nohup node server.mjs > /tmp/xwar-tools.log 2>&1 &); fi

@@ -45,6 +45,9 @@ function send(o,status){return new Response(JSON.stringify(o),{status:status||20
 export default{async fetch(req,env){
 const u=new URL(req.url);
 if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
+const TOKEN=env.AUTH_TOKEN||'';
+const needAuth=(u.pathname==='/mcp')||(u.pathname==='/call')||u.pathname.startsWith('/call/');
+if(needAuth){const h=req.headers.get('Authorization')||'';const q=u.searchParams.get('token')||'';const ok=!!TOKEN&&(h==='Bearer '+TOKEN||q===TOKEN);if(!ok)return send({error:'unauthorized'},401)}
 if(u.pathname==='/tools'||u.pathname==='/health')return send({ok:true,version:'2.0.0',tools:tools.map(t=>t.name)});
 if(u.pathname==='/call'||u.pathname.startsWith('/call/')){
 let b={};if(req.method==='POST'){try{b=await req.json()}catch{}}
